@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finn Lacey – Mechanical Engineering</title>
+  <meta name="description" content="Mechanical engineering portfolio, résumé, projects, blog, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0a0a0a;         /* near-black */
+      --panel: #0f0f11;      /* dark zinc */
+      --panel-2: #111114;    /* darker */
+      --text: #e6e6e7;       /* off‑white */
+      --muted: #a1a1aa;      /* zinc-400 */
+      --line: #27272a;       /* zinc-800 */
+      --accent1: #d4d4d8;    /* zinc-300 */
+      --shadow: 0 1px 0 rgba(255,255,255,0.02) inset, 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 16px;
+      --radius-lg: 20px;
+      --maxw: 1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial; color:var(--text);
+      background:
+        radial-gradient(60rem 60rem at 120% -10%, #0a0a0a 20%, #09090b 60%, #0b0b0b 100%);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+    /* Navbar */
+    .nav-wrap{position:sticky; top:0; z-index:50; backdrop-filter:saturate(120%) blur(8px); background:rgba(12,12,14,0.6); border-bottom:1px solid var(--line)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:600}
+    .gear{height:28px; width:28px; border-radius:10px; background:linear-gradient(135deg,#3f3f46,#18181b); border:1px solid #52525b; display:grid; place-items:center}
+    .nav-links{display:none; gap:6px}
+    .nav-links a{padding:8px 12px; border:1px solid transparent; border-radius:12px}
+    .nav-links a:hover{background:#0c0c10; border-color:var(--line)}
+    .nav-cta{display:flex; gap:8px}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--panel); box-shadow:var(--shadow); cursor:pointer}
+    .btn.secondary{background:#101014}
+    .btn.outline{background:transparent}
+    .btn:hover{filter:brightness(1.08)}
+    /* Hero */
+    header{padding:72px 0 48px}
+    .grid2{display:grid; gap:28px}
+    @media(min-width:860px){
+      .nav-links{display:flex}
+      .grid2{grid-template-columns:1.05fr .95fr}
+    }
+    .pill{display:inline-flex; gap:8px; align-items:center; border:1px solid var(--line); background:#0f0f12; padding:6px 10px; border-radius:999px; color:#c9c9cf; font-size:12px}
+    h1{margin:14px 0 0; font-size:clamp(28px,4vw,44px); line-height:1.12}
+    p.lead{color:var(--muted); max-width:58ch; margin-top:12px}
+    .card{border:1px solid var(--line); background:linear-gradient(135deg,var(--panel),var(--panel-2)); border-radius:var(--radius-lg); box-shadow:var(--shadow)}
+    .card .head{padding:18px 18px 0}
+    .card .body{padding:18px}
+    .chips{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+    .chip{padding:10px 12px; border:1px solid var(--line); background:#0d0d10; border-radius:14px; font-size:14px}
+    /* Sections */
+    section{scroll-margin-top:100px}
+    .section-title{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+    .section-title .ico-wrap{padding:10px; border-radius:12px; border:1px solid var(--line); background:linear-gradient(135deg,#18181b,#0f0f11)}
+    .h2{font-size:clamp(20px,2.4vw,28px); font-weight:600}
+    .muted{color:var(--muted)}
+    .grid3{display:grid; gap:16px}
+    @media(min-width:960px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .list{color:#d4d4d8; padding-left:18px}
+    .badge{display:inline-block; padding:6px 10px; border-radius:10px; border:1px solid #3f3f46; background:#18181b; font-size:12px; margin-right:6px; margin-bottom:6px}
+    .sep{height:1px; background:var(--line); margin:28px 0}
+    /* Contact */
+    .grid5{display:grid; gap:16px}
+    @media(min-width:960px){.grid5{grid-template-columns:2fr 1fr}}
+    .field{width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#0f0f12; color:var(--text)}
+    textarea.field{min-height:160px; resize:vertical}
+    /* Footer */
+    footer{border-top:1px solid var(--line); padding:24px 0; color:#9ca3af; font-size:14px}
+    /* Simple motion */
+    .reveal{opacity:0; transform:translateY(10px); transition:opacity .45s ease, transform .45s ease}
+    .reveal.show{opacity:1; transform:none}
+    /* Utility */
+    .row{display:flex; align-items:center; gap:10px}
+    .wrap{display:flex; flex-wrap:wrap; gap:10px}
+    .mb-6{margin-bottom:16px}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <div class="nav-wrap" role="navigation" aria-label="Main">
+    <div class="container nav">
+      <div class="brand">
+        <div class="gear" aria-hidden="true">⚙️</div>
+        <span>Finn Lacey</span>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#resume">Résumé</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn secondary" href="#contact" aria-label="Contact">✉️ Contact</a>
+        <a class="btn outline" href="/your-resume.pdf" download aria-label="Download résumé">⤓ Résumé</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header id="home">
+    <div class="container grid2">
+      <div class="reveal">
+        <span class="pill">🔧 Mechanical Engineering Student</span>
+        <h1>Building reliable hardware with <span style="background:linear-gradient(90deg,#e5e7eb,#a1a1aa); -webkit-background-clip:text; background-clip:text; color:transparent">practical engineering</span></h1>
+        <p class="lead">I design, analyze, and prototype mechanical systems. I like manufacturable designs, readable drawings, and results that hold up on the test bench.</p>
+        <div class="wrap" style="margin-top:18px">
+          <a class="btn" href="#portfolio">💼 View Portfolio</a>
+          <a class="btn secondary" href="#blog">✍️ Read Blog</a>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="card">
+          <div class="head">
+            <div class="row">
+              <span class="h2">Focus Areas</span>
+            </div>
+            <div class="muted">Design • Analysis • Fabrication</div>
+          </div>
+          <div class="body">
+            <div class="chips">
+              <div class="chip">CAD (SolidWorks, Fusion 360)</div>
+              <div class="chip">FEA (ANSYS)</div>
+              <div class="chip">Additive Manufacturing</div>
+              <div class="chip">CNC & CAM</div>
+              <div class="chip">Materials & Metrology</div>
+              <div class="chip">Thermo/Fluids</div>
+              <div class="chip">Python & MATLAB</div>
+              <div class="chip">Embedded (Arduino)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:60px">
+    <!-- RESUME -->
+    <section id="resume" class="reveal">
+      <div class="section-title">
+        <div class="ico-wrap">📄</div>
+        <h2 class="h2">Résumé</h2>
+      </div>
+      <div class="grid3">
+        <!-- Experience card -->
+        <article class="card">
+          <div class="head">
+            <div class="h3" style="font-weight:600">Mechanical Engineering Intern</div>
+            <div class="muted">Your Company • Jun 2024 – Sep 2024</div>
+          </div>
+          <div class="body">
+            <ul class="list">
+              <li>Designed jigs/fixtures reducing assembly time by 18%.</li>
+              <li>Ran FEA on bracket redesign to cut mass by 12%.</li>
+              <li>Implemented DFM checklist across team.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card">
+          <div class="head">
+            <div class="h3" style="font-weight:600">Formula Student – Drivetrain</div>
+            <div class="muted">University Team • 2023 – Present</div>
+          </div>
+          <div class="body">
+            <ul class="list">
+              <li>Led gearbox housing redesign; 25% stiffer at same mass.</li>
+              <li>Validated sprocket alignment and chain tension model.</li>
+              <li>Coordinated machining with campus shop.</li>
+            </ul>
+          </div>
+        </article>
+        <!-- Add more experience cards as needed -->
+      </div>
+      <div class="wrap" style="margin-top:16px">
+        <a class="btn outline" href="/your-resume.pdf" download>⤓ Download full résumé</a>
+      </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="reveal">
+      <div class="section-title">
+        <div class="ico-wrap">💼</div>
+        <h2 class="h2">Portfolio</h2>
+      </div>
+      <div class="grid3">
+        <article class="card">
+          <div class="head">
+            <div class="h3" style="font-weight:600">Lightweight Lattice Bracket</div>
+            <div class="muted">Topology-optimized suspension bracket with additive mfg. constraints.</div>
+          </div>
+          <div class="body">
+            <div>
+              <span class="badge">FEA</span>
+              <span class="badge">DFAM</span>
+              <span class="badge">Optimization</span>
+            </div>
+            <a class="btn secondary" style="width:100%; margin-top:10px" href="#">View details ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="head">
+            <div class="h3" style="font-weight:600">3‑Axis CNC Router</div>
+            <div class="muted">Designed, assembled, and tuned a hobby-class CNC for composites.</div>
+          </div>
+          <div class="body">
+            <div>
+              <span class="badge">CNC</span>
+              <span class="badge">Machining</span>
+              <span class="badge">Controls</span>
+            </div>
+            <a class="btn secondary" style="width:100%; margin-top:10px" href="#">View details ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="head">
+            <div class="h3" style="font-weight:600">Autonomous Line Follower</div>
+            <div class="muted">PID-tuned robot using IR array and brushed DC motors.</div>
+          </div>
+          <div class="body">
+            <div>
+              <span class="badge">Embedded</span>
+              <span class="badge">PID</span>
+              <span class="badge">Robotics</span>
+            </div>
+            <a class="btn secondary" style="width:100%; margin-top:10px" href="#">View details ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <!-- BLOG -->
+    <section id="blog" class="reveal">
+      <div class="section-title">
+        <div class="ico-wrap">✍️</div>
+        <h2 class="h2">Blog</h2>
+      </div>
+      <div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <article class="card">
+          <div class="head">
+            <div class="h3" style="font-weight:600">What Engineers Miss About Tolerancing</div>
+            <div class="muted">May 5, 2025</div>
+          </div>
+          <div class="body">
+            <p class="muted" style="margin-bottom:12px">GD&T as a communication tool, not a checklist.</p>
+            <a class="btn secondary" href="#">Read article</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="head">
+            <div class="h3" style="font-weight:600">Getting Useful FEA Results (Fast)</div>
+            <div class="muted">Mar 12, 2025</div>
+          </div>
+          <div class="body">
+            <p class="muted" style="margin-bottom:12px">Mesh strategy, boundary sanity, and convergence cues.</p>
+            <a class="btn secondary" href="#">Read article</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="section-title">
+        <div class="ico-wrap">✉️</div>
+        <h2 class="h2">Contact</h2>
+      </div>
+      <div class="grid5">
+        <article class="card">
+          <div class="head">
+            <div class="h3" style="font-weight:600">Send a message</div>
+            <div class="muted">I usually reply within 1–2 days.</div>
+          </div>
+          <div class="body">
+            <!-- This form is front‑end only; use Formspree/Netlify or GitHub Pages plugin to handle submissions. -->
+            <form id="contactForm" class="wrap" onsubmit="return false;">
+              <input class="field" name="name" placeholder="Your name" required>
+              <input class="field" type="email" name="email" placeholder="Email" required>
+              <input class="field" name="subject" placeholder="Subject">
+              <textarea class="field" name="message" placeholder="Message"></textarea>
+              <button class="btn" id="sendBtn" type="submit">Send</button>
+              <div id="formMsg" class="muted" aria-live="polite"></div>
+            </form>
+          </div>
+        </article>
+        <div class="wrap">
+          <article class="card" style="flex:1 1 280px">
+            <div class="head"><div class="h3" style="font-weight:600">Details</div></div>
+            <div class="body">
+              <div class="row muted">📍 Your City, Country</div>
+              <div class="row muted">📞 +00 000 0000</div>
+              <div class="row muted">✉️ you@example.com</div>
+            </div>
+          </article>
+          <article class="card" style="flex:1 1 280px">
+            <div class="head"><div class="h3" style="font-weight:600">Links</div></div>
+            <div class="body wrap">
+              <a class="btn outline" href="#">GitHub</a>
+              <a class="btn outline" href="#">LinkedIn</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container row" style="justify-content:space-between; flex-wrap:wrap">
+      <div>© <span id="year"></span> Finn Lacey. All rights reserved.</div>
+      <div class="row">🔧 Built with care.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple intersection animations
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dummy contact handler (no backend). Replace with your service of choice.
+    document.getElementById('contactForm').addEventListener('submit', ()=>{
+      const msg = document.getElementById('formMsg');
+      msg.textContent = 'Thanks! This demo form does not send yet.';
+      setTimeout(()=> msg.textContent = '', 4000);
+    });
+  </script>
+</body>
+</html>
